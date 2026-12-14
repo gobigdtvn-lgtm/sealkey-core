@@ -1,0 +1,18 @@
+SealKey — Single-User License v1.0
+
+1. Grant. The buyer ("you") may install and use SealKey on any number of
+   Windows PCs you personally own, and keep backup copies for yourself.
+2. Restrictions. You may not redistribute, resell, share, publish, upload,
+   or otherwise make SealKey available to any other person, in whole or in
+   part, for free or for payment. You may not remove or alter copyright notices.
+3. Your responsibility. Sealed secrets can be decrypted by anyone logged in as
+   the same Windows user on the same machine. Keep your Windows account (and
+   its password) secure; lock your PC when away. No software can protect a
+   secret from someone operating as you.
+4. No warranty. SealKey is provided "as is", without warranty of any kind.
+   The authors are not liable for any loss, including loss of access to
+   credentials or funds.
+5. Refunds. 14 days from purchase, no questions asked — request it through the
+   purchase/refund feature of the platform where you bought SealKey.
+
+Copyright (c) 2026. All rights reserved.
