@@ -4,15 +4,16 @@ A small Windows secret vault built on **DPAPI** (Data Protection API). Seal API 
 and downloaded credential files so they don't sit in plaintext `.env` files, configs, or
 repos. Unseal them at runtime, on the same machine, under the same Windows user.
 
-This repository is the **core CLI + tests**. The packaged build (single-file zip, paste-and-seal
+This repository is the **core CLI + GUI + tests**. The packaged build (single-file zip, paste-and-seal
 GUI, 14-day refund) is sold at **https://leftclawplanner.gumroad.com/l/sealkey** ($19). The
 source here is the honest demo of what the packaged build does.
 
 ## What it is
 
-- `vault.py` — DPAPI-backed secret store: `seal`, `list`, `unseal`, `wipe`
+- `vault.py` — DPAPI-backed secret store: `seal`, `list`, `unseal`, `wipe` (`wipe` unlinks
+  the entry; it is deletion, not a secure-erase of historical disk blocks)
 - `paste_seal_gui.py` — small Tk paste window; secrets go from clipboard to sealed blob, widget
-  and clipboard are cleared
+  and clipboard are cleared (Windows Clipboard History, if enabled, is outside its control)
 - `test_vault_generated.py` — 19 tests (round-trip, quarantine on tamper, self-path refusal,
   oversize payload, no-leak checks)
 
@@ -47,8 +48,9 @@ GUI (packaged build provides a shortcut):
 python paste_seal_gui.py my-entry-name
 ```
 
-Paste a JSON object containing a field whose name includes `key`, `secret`, or `pass`
-(e.g. `{"api_key": "..."}`), click Seal.
+The GUI is a convenience wrapper, not the general interface: it accepts a JSON object with a
+field whose name includes `key`, `secret`, or `pass` (e.g. `{"api_key": "..."}`). For arbitrary
+files or payloads, use the CLI (`seal --file`).
 
 ## Threat model (what this does and does not stop)
 
