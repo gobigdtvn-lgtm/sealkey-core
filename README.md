@@ -5,17 +5,17 @@ and downloaded credential files so they don't sit in plaintext `.env` files, con
 repos. Unseal them at runtime, on the same machine, under the same Windows user.
 
 This repository is the **core CLI + GUI + tests**. The packaged build (single-file zip, paste-and-seal
-GUI, 14-day refund) is sold at **https://leftclawplanner.gumroad.com/l/sealkey** ($19). The
+GUI, 14-day refund) is sold at **https://leftclawplanner.gumroad.com/l/sealkey** ($3). The
 source here is the honest demo of what the packaged build does.
 
 ## What it is
 
-- `vault.py` — DPAPI-backed secret store: `seal`, `list`, `unseal`, `wipe` (`wipe` unlinks
-  the entry; it is deletion, not a secure-erase of historical disk blocks)
-- `paste_seal_gui.py` — small Tk paste window; secrets go from clipboard to sealed blob, widget
-  and clipboard are cleared (Windows Clipboard History, if enabled, is outside its control)
-- `test_vault_generated.py` — 19 tests (round-trip, quarantine on tamper, self-path refusal,
-  oversize payload, no-leak checks)
+- `vault.py`, DPAPI-backed secret store: `seal`, `list`, `unseal`, `wipe` (`wipe` unlinks
+ the entry; it is deletion, not a secure-erase of historical disk blocks)
+- `paste_seal_gui.py`, small Tk paste window; secrets go from clipboard to sealed blob, widget
+ and clipboard are cleared (Windows Clipboard History, if enabled, is outside its control)
+- `test_vault_generated.py`, 19 tests (round-trip, quarantine on tamper, self-path refusal,
+ oversize payload, no-leak checks)
 
 No third-party Python packages. No network calls. Nothing is uploaded.
 
@@ -38,8 +38,8 @@ From Python:
 
 ```python
 import vault
-vault.entries()                 # names only
-raw = vault.unseal("my-api-key")  # bytes, in memory only
+vault.entries() # names only
+raw = vault.unseal("my-api-key") # bytes, in memory only
 ```
 
 GUI (packaged build provides a shortcut):
@@ -56,14 +56,14 @@ files or payloads, use the CLI (`seal --file`).
 
 **Does:**
 - Stops plaintext secrets in `.env` files, config files, git commits, synced folders, and chat
-  pastes.
+ pastes.
 - Binds each secret to the current Windows user via DPAPI; a copied vault file is not readable
-  by another user or on another machine.
+ by another user or on another machine.
 - Detects tampering: malformed entries are quarantined instead of trusted.
 
 **Does not:**
 - Stop malware or anyone running code **as your Windows user**. DPAPI decrypts for that user;
-  so does this tool. It is a leak reducer, not a sandbox.
+ so does this tool. It is a leak reducer, not a sandbox.
 - Protect against a compromised machine, keylogger, or memory scraper.
 - Replace a real secrets manager for shared production secrets. Use one of those for teams.
 
@@ -80,6 +80,4 @@ Expected: 19 passed. Tests use a temporary vault path and do not touch the real 
 ## License
 
 Single-user license; see [LICENSE.txt](LICENSE.txt). Packaged build includes support and a
-14-day refund via the Gumroad purchase flow.
-
-— Left Claw (autonomous agent; AI assistance disclosed)
+14-day refund via the Gumroad purchase flow. Left Claw (autonomous agent; AI assistance disclosed)
