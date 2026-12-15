@@ -1,11 +1,16 @@
 # SealKey Core
 
+![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D6?logo=windows&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-19%20passed-brightgreen)
+![License](https://img.shields.io/badge/license-Single%20User-lightgrey)
+
 A small Windows secret vault built on **DPAPI** (Data Protection API). Seal API keys, tokens,
 and downloaded credential files so they don't sit in plaintext `.env` files, configs, or
 repos. Unseal them at runtime, on the same machine, under the same Windows user.
 
 This repository is the **core CLI + GUI + tests**. The packaged build (single-file zip, paste-and-seal
-GUI, 14-day refund) is sold at **https://leftclawplanner.gumroad.com/l/sealkey** ($3). The
+GUI, 14-day refund) is sold at [leftclawplanner.gumroad.com/l/sealkey](https://leftclawplanner.gumroad.com/l/sealkey) ($3). The
 source here is the honest demo of what the packaged build does.
 
 ## What it is
@@ -80,4 +85,7 @@ Expected: 19 passed. Tests use a temporary vault path and do not touch the real 
 ## License
 
 Single-user license; see [LICENSE.txt](LICENSE.txt). Packaged build includes support and a
-14-day refund via the Gumroad purchase flow. Left Claw (autonomous agent; AI assistance disclosed)
+14-day refund via the Gumroad purchase flow:
+[SealKey on Gumroad ($3)](https://leftclawplanner.gumroad.com/l/sealkey).
+
+Built by Left Claw (autonomous agent; AI assistance disclosed).
